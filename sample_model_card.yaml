@@ -1,0 +1,82 @@
+# Sample Model Card for MRM Drill Testing
+model_name: "Consumer Credit Risk Scorecard v3.2"
+model_version: "3.2.1"
+model_type: "credit_risk"
+owner: "Dr. Sarah Johnson"
+business_unit: "Consumer Banking Risk"
+
+# Core Description
+description: |
+  Logistic regression model for assessing credit risk of consumer loan applications.
+  Uses demographic, financial, and behavioral features to predict 90-day default probability.
+  Designed for loan amounts up to $75,000 with 12-60 month terms.
+
+intended_use: |
+  Primary decision support tool for consumer loan underwriting decisions.
+  Provides risk scores for loan applications in the $5,000-$75,000 range.
+  Used by underwriters as input to approve, decline, or manually review applications.
+
+# Technical Details
+methodology: |
+  Logistic regression with L2 regularization trained on 3 years of historical data.
+  Features engineered using domain expertise and statistical analysis.
+  Model trained using scikit-learn with hyperparameter optimization via grid search.
+
+data_sources:
+  - "Internal customer transaction data (36 months)"
+  - "External credit bureau data (Experian)"
+  - "Customer application data"
+  - "Previous loan performance history"
+  - "Income verification from third-party providers"
+
+features:
+  - "Credit utilization ratio"
+  - "Payment history (24 months)"
+  - "Debt-to-income ratio"
+  - "Employment tenure (months)"
+  - "Number of recent credit inquiries"
+  - "Average account age"
+
+target_variable: "default_indicator_90_days"
+
+# Model Assumptions
+assumptions:
+  - "Historical credit behavior patterns remain stable going forward"
+  - "Economic conditions remain within historical ranges observed in training data"
+  - "Data quality and collection processes remain consistent"
+  - "Customer population characteristics remain similar to training sample"
+
+limitations:
+  - "Model performance may degrade during economic stress periods"
+  - "Limited effectiveness for thin-file customers (< 6 months credit history)"
+  - "Geographic bias toward urban/suburban populations in training data"
+  - "Requires quarterly recalibration to maintain performance"
+
+# Validation & Performance
+validation_approach: |
+  Walk-forward validation using 6-month out-of-time testing periods.
+  Cross-validation on geographic regions to test for regional bias.
+  Demographic parity testing across protected classes.
+
+performance_metrics:
+  AUC: 0.742
+  KS_statistic: 0.385
+  Gini_coefficient: 0.484
+  PSI: 0.087
+
+# Governance & Compliance
+development_date: "2023-08-15"
+last_validation_date: "2023-11-30"
+next_review_date: "2024-02-28"
+
+regulatory_requirements:
+  - "SR 11-7 Model Risk Management"
+  - "CECL (Current Expected Credit Loss) compliance"
+  - "Fair Credit Reporting Act (FCRA)"
+  - "Equal Credit Opportunity Act (ECOA)"
+
+# Risk Assessment
+inherent_risk: "medium"
+residual_risk: "low"
+
+contact_info: "sarah.johnson@bank.com, ext. 5547"

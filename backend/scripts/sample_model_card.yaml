@@ -1,0 +1,127 @@
+# Sample Model Card for MRM Drill Testing
+# This is a comprehensive example of a model card that demonstrates
+# all the fields supported by MRM Drill
+
+model_name: "Consumer Credit Risk Scorecard v3.2"
+model_version: "3.2.1"
+model_type: "credit_risk"
+owner: "Dr. Sarah Johnson"
+business_unit: "Consumer Banking Risk"
+
+# Core Description
+description: |
+  Logistic regression model for assessing credit risk of consumer loan applications.
+  Uses demographic, financial, and behavioral features to predict 90-day default probability.
+  Designed for loan amounts up to $75,000 with 12-60 month terms.
+
+intended_use: |
+  Primary decision support tool for consumer loan underwriting decisions.
+  Provides risk scores for loan applications in the $5,000-$75,000 range.
+  Used by underwriters as input to approve, decline, or manually review applications.
+
+# Technical Details
+methodology: |
+  Logistic regression with L2 regularization trained on 3 years of historical data.
+  Features engineered using domain expertise and statistical analysis.
+  Model trained using scikit-learn with hyperparameter optimization via grid search.
+
+data_sources:
+  - "Internal customer transaction data (36 months)"
+  - "External credit bureau data (Experian)"
+  - "Customer application data"
+  - "Previous loan performance history"
+  - "Income verification from third-party providers"
+
+features:
+  - "Credit utilization ratio"
+  - "Payment history (24 months)"
+  - "Debt-to-income ratio"
+  - "Employment tenure (months)"
+  - "Number of recent credit inquiries"
+  - "Average account age"
+  - "Total number of accounts"
+  - "Derogatory marks count"
+  - "Income-to-payment ratio"
+  - "Loan-to-value ratio"
+
+target_variable: "default_indicator_90_days"
+
+# Model Assumptions
+assumptions:
+  - "Historical credit behavior patterns remain stable going forward"
+  - "Economic conditions remain within historical ranges observed in training data"
+  - "Data quality and collection processes remain consistent"
+  - "Customer population characteristics remain similar to training sample"
+  - "External credit bureau data maintains current accuracy levels"
+  - "Regulatory environment remains stable"
+
+limitations:
+  - "Model performance may degrade during economic stress periods"
+  - "Limited effectiveness for thin-file customers (< 6 months credit history)"
+  - "Geographic bias toward urban/suburban populations in training data"
+  - "May not capture rapidly changing economic conditions"
+  - "Requires quarterly recalibration to maintain performance"
+  - "Not suitable for commercial or small business lending"
+
+# Validation & Performance
+validation_approach: |
+  Walk-forward validation using 6-month out-of-time testing periods.
+  Cross-validation on geographic regions to test for regional bias.
+  Demographic parity testing across protected classes.
+  Stability testing using Population Stability Index (PSI).
+
+backtesting_results: |
+  Out-of-time validation shows consistent performance across 4 quarters.
+  Model ranks in top decile capture 45% of actual defaults.
+  No significant performance degradation in different economic conditions.
+
+performance_metrics:
+  AUC: 0.742
+  KS_statistic: 0.385
+  Gini_coefficient: 0.484
+  PSI: 0.087
+  Precision_at_10pct: 0.28
+  Recall_at_10pct: 0.45
+  Accuracy: 0.876
+  Log_loss: 0.234
+
+# Governance & Compliance
+development_date: "2023-08-15"
+last_validation_date: "2023-11-30"
+next_review_date: "2024-02-28"
+
+regulatory_requirements:
+  - "SR 11-7 Model Risk Management"
+  - "CECL (Current Expected Credit Loss) compliance"
+  - "Fair Credit Reporting Act (FCRA)"
+  - "Equal Credit Opportunity Act (ECOA)"
+  - "OCC Model Risk Management Guidance"
+  - "GDPR data privacy requirements"
+
+# Risk Assessment
+inherent_risk: "medium"
+residual_risk: "low"
+
+# Documentation
+documentation_links:
+  - "Model Development Document v3.2"
+  - "Model Validation Report Q4 2023"
+  - "Model Governance Committee Approval Minutes"
+  - "Fair Lending Analysis Report"
+  - "Model Monitoring Dashboard"
+  - "Change Management Documentation"
+
+contact_info: "sarah.johnson@bank.com, ext. 5547"
+
+# Additional Metadata
+metadata:
+  model_size: "127 MB"
+  training_data_size: "2.3M records"
+  feature_count: 47
+  training_time: "3.2 hours"
+  prediction_latency: "15ms"
+  framework: "scikit-learn 1.3.0"
+  deployment_date: "2023-09-01"
+  last_retrain_date: "2023-11-15"
+  model_artifact_location: "s3://model-store/credit-risk/v3.2.1/"
+  approval_reference: "MRC-2023-CR-089"

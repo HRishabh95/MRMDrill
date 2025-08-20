@@ -1,0 +1,26 @@
+{
+  "model_name": "Simple Credit Risk Model",
+  "model_version": "1.0.0",
+  "model_type": "credit_risk",
+  "owner": "Test User",
+  "business_unit": "Risk Management",
+  "description": "A simple credit risk model for testing the MRM Drill application",
+  "intended_use": "Testing purposes only - demonstrates the upload and simulation functionality",
+  "methodology": "Logistic regression with standard features",
+  "data_sources": [
+    "Test customer data",
+    "Simulated credit bureau data"
+  ],
+  "assumptions": [
+    "Test assumption 1: Data quality is maintained",
+    "Test assumption 2: Economic conditions remain stable"
+  ],
+  "limitations": [
+    "This is a test model with limited scope",
+    "Not intended for production use"
+  ],
+  "regulatory_requirements": [
+    "SR 11-7 Model Risk Management",
+    "Testing compliance only"
+  ]
+}
